@@ -19,7 +19,7 @@ class CompressedStorageTests(unittest.TestCase):
         with self.assertRaises(ImproperlyConfigured):
             PZipStorage(keys=[])
         # PZipStorage does not check callables at creation time.
-        storage = PZipStorage(keys=lambda: [])
+        storage = PZipStorage(keys=list)
         with self.assertRaises(ImproperlyConfigured):
             storage.save("testfile", ContentFile(b"test data"))
 
@@ -107,7 +107,7 @@ class CompressedStorageTests(unittest.TestCase):
             f.write(plaintext)
         with self.storage.open("writable") as f:
             # TODO: should probably be io.UnsupportedOperation in pzip?
-            with self.assertRaises(Exception):
+            with self.assertRaises(NotImplementedError):
                 f.write(b"nope")
             self.assertEqual(plaintext, f.read())
 

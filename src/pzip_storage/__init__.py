@@ -1,6 +1,7 @@
 import importlib.metadata
 import os
 import tempfile
+from typing import ClassVar
 
 import django.dispatch
 import pzip
@@ -31,35 +32,33 @@ class IntermediateFile:
 class PZipStorage(FileSystemStorage):
     DEFAULT_EXTENSION = ".pz"
 
-    DEFAULT_NOCOMPRESS = set(
-        [
-            ".z",
-            ".gz",
-            ".zip",
-            ".zipx",
-            ".tgz",
-            ".jpg",
-            ".jpeg",
-            ".png",
-            ".gif",
-            ".sit",
-            ".sitx",
-            ".7z",
-            ".pz",
-            ".bz2",
-            ".xz",
-            ".rar",
-            ".cab",
-            ".zst",
-            ".lz",
-            ".lzma",
-            ".lz4",
-            ".jar",
-            ".heic",
-            ".avif",
-            ".webp",
-        ]
-    )
+    DEFAULT_NOCOMPRESS: ClassVar[set[str]] = {
+        ".z",
+        ".gz",
+        ".zip",
+        ".zipx",
+        ".tgz",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".sit",
+        ".sitx",
+        ".7z",
+        ".pz",
+        ".bz2",
+        ".xz",
+        ".rar",
+        ".cab",
+        ".zst",
+        ".lz",
+        ".lzma",
+        ".lz4",
+        ".jar",
+        ".heic",
+        ".avif",
+        ".webp",
+    }
 
     def __init__(self, *args, **kwargs):
         self.keys = kwargs.pop(

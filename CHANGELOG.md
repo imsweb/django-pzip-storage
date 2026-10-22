@@ -1,3 +1,9 @@
+## 1.4.0 (TBD)
+
+* Drop support for Python 3.10 and Django 4.2
+* Test on Python 3.15 and Django 6.1
+
+
 ## 1.3.0 (2025-12-22)
 
 * Drop support for Python 3.9

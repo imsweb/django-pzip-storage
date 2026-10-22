@@ -77,6 +77,6 @@ class Command(BaseCommand):
                         storage.delete(path)
                         if verbosity > 1:
                             print(f"removed {path}")
-                    except Exception as e:
+                    except OSError as e:
                         if verbosity > 0:
                             print("error removing", path, "-", str(e))
